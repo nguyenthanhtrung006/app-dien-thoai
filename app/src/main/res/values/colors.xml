@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="red">#FF0000</color>
+    <color name="green">#008000</color>
+    <color name="greenn1">#00FF00</color>
+    <color name="green2">#00EE00</color>
+    <color name="Yellow">#FFFF00</color>
+    <color name="aqua">#00FFFF</color>
+    <color name="blue">#0000FF</color>
+    <color name="maukem1">#FFA07A</color>
+    <color name="maukem2">#EE9572</color>
+    <color name="maukem3">#CD8162</color>
+    <color name="mauhong1">#EE6AA7</color>
+    <color name="mautim1">#B23AEE</color>
+    <color name="maudodam">#440000</color>
+    <color name="mauxam">#666666</color>
+    <color name="green3">#C8E2B1</color>
+    <color name="mauhongdam">#64004B</color>
+    <color name="aqua1">#009298</color>
+    <color name="xanhdam">#003366</color>
+    <color name="donhat">#FF6A6A</color>
+    <color name="mauxanhduonglat0">#006699</color>
+    <color name="mauxanhduonglat1">#6699FF</color>
+    <color name="maucamnut">#F97316</color>
+    <color name="mauxamnen">#F9FAFB</color>
+    <color name="mauxamdam">#111827</color>
+    <color name="mauxamtrungtinh">#6B7280</color>
+    <color name="mauthanhcong">#10B981</color>
+    <color name="mauxanhduong1">#1976D2</color>
+    <color name="mauxanh5">#104E8B</color>
+    <color name="mauxanhduong6">#F0FFFF</color>
+
+
+
+
+
+
+
+</resources>

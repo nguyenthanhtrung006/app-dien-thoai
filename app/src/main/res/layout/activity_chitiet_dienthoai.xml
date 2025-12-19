@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mauxanhduong6">
+
+    <!-- Toolbar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarcts"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@drawable/maubg"
+        android:elevation="4dp"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+        <ImageView
+            android:id="@+id/buttomback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:src="@drawable/back"
+            />
+
+
+
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <!-- ScrollView chứa nội dung -->
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_below="@id/toolbarcts"
+        android:layout_above="@+id/bottomButtons"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Slider ảnh -->
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/viewpager_slide"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:clipToPadding="false"
+                android:clipChildren="false"
+                android:paddingBottom="16dp"/>
+
+            <me.relex.circleindicator.CircleIndicator3
+                android:id="@+id/indicator3"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                app:ci_drawable="@drawable/indicator_shape"
+                android:layout_gravity="center"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Thông tin sản phẩm -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FFFFFF"
+                android:elevation="2dp"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:clipToPadding="false"
+                android:clipChildren="false">
+
+
+
+                <TextView
+                    android:id="@+id/tvtenDienthoai"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tên sản phẩm"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:layout_marginBottom="8dp"/>
+
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:id="@+id/tvLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Giá Bán: "
+                        android:textSize="18sp"
+                        android:textColor="#000000"/>
+
+                    <TextView
+                        android:id="@+id/tvgiaban"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="39,990,000đ"
+                        android:textColor="#E53935"
+                        android:textSize="18sp"/>
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mã Hãng: "
+                        android:textSize="18sp"
+                        android:textColor="#000000"/>
+
+                    <TextView
+                        android:id="@+id/tvHangSX1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+
+                        android:textSize="18sp"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ngày Cập Nhật: "
+                        android:textSize="18sp"
+                        android:textColor="#000000"/>
+                    <TextView
+                        android:id="@+id/tvngaycapnhat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+
+                        android:textSize="18sp"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Số lượng Bán: "
+                        android:textSize="18sp"
+                        android:textColor="#000000"/>
+                    <TextView
+                        android:id="@+id/tvsoluongmua"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+
+                        android:textSize="18sp"/>
+                </LinearLayout>
+
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+                    <TextView
+                        android:id="@+id/tvsoluongban"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Số lượng Mua : "
+                        android:textSize="18sp"
+                        android:textColor="#000000"/>
+
+
+                    <Spinner
+                        android:id="@+id/soluongmuaChitietSpinner"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+            <!-- Cấu hình chi tiết (expand/collapse) -->
+            <LinearLayout
+                android:id="@+id/layoutConfig"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/maubg"
+
+
+                android:elevation="2dp"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:id="@+id/headerConfig"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Cấu hình chi tiết"
+                        android:textSize="20sp"
+                        android:textColor="@color/white" />
+
+                    <ImageView
+                        android:id="@+id/nutmuitenxoxuong"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/muitenxoxuong"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/contentConfig"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="8dp">
+
+                    <TextView
+                        android:id="@+id/tvmanhinh"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Màn hình: 6.7 inch OLED"
+                        android:textColor="@color/white"
+                        android:layout_marginVertical="4dp"/>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E0E0E0" />
+
+                    <TextView
+                        android:id="@+id/tvchip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chip: Exynos 1330, 2 nhân 2.4 GHz + 6 nhân 2 GHz"
+                        android:layout_marginVertical="4dp"
+                        android:textColor="@color/white"
+                        />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E0E0E0"
+                        android:textColor="@color/white"
+                        />
+
+                    <TextView
+                        android:id="@+id/tvram"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="RAM: 8GB"
+                        android:layout_marginVertical="4dp"
+                        android:textColor="@color/white"
+                        />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E0E0E0" />
+
+                    <TextView
+                        android:id="@+id/tvbonho"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Bộ nhớ: 128GB"
+                        android:layout_marginVertical="4dp"
+                        android:textColor="@color/white"
+                        />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E0E0E0" />
+
+                    <TextView
+                        android:id="@+id/tvcamera"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Camera: 48MP + 12MP + 12MP"
+                        android:layout_marginVertical="4dp"
+                        android:textColor="@color/white"
+                        />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E0E0E0" />
+
+                    <TextView
+                        android:id="@+id/tvpin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pin: 4323mAh"
+                        android:layout_marginVertical="4dp"
+                        android:textColor="@color/white"
+                        />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E0E0E0" />
+
+                    <TextView
+                        android:id="@+id/tvhedieuhanh"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Hệ điều hành: Android 15"
+                        android:layout_marginVertical="4dp"
+                        android:textColor="@color/white"
+                        />
+
+                </LinearLayout>
+
+        </LinearLayout>
+
+            <TextView
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Chi Tiết Mô Tả"
+            android:textSize="20dp"
+            android:background="@drawable/button_bg"
+            android:textColor="@color/white"
+            android:gravity="center"/>
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Mo ta"
+                    android:textColor="@color/mauxamdam"
+                    android:textSize="15dp"
+                    android:id="@+id/ctmota"
+
+                    />
+
+
+            </ScrollView>
+
+
+            <!-- Đánh giá sản phẩm -->
+            <TextView
+                android:background="@drawable/maubg"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Đánh giá sản phẩm"
+                android:gravity="center"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:layout_marginBottom="8dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvbangdanhgia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Gửi đánh giá -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FFFFFF"
+                android:elevation="2dp"
+                android:padding="16dp"
+                android:layout_marginBottom="24dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Viết đánh giá"
+                    android:textStyle="bold"
+                    android:paddingTop="8dp"
+                    android:textColor="@color/mauxamdam"
+                    android:paddingBottom="4dp"/>
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="10dp">
+
+                    <RatingBar
+                        android:id="@+id/ratingBarDanhGiaMoi"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/Widget.AppCompat.RatingBar.Small"
+                        android:numStars="5"
+                        android:stepSize="1.0"
+                        android:isIndicator="false"
+
+                        />
+                </FrameLayout>
+
+
+
+
+
+
+                <EditText
+                    android:id="@+id/edtBinhLuan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Viết nhận xét của bạn..."
+                    android:padding="8dp"
+                   />
+
+
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnguidanhgia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Gửi đánh giá"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/maubg1"
+                    android:layout_marginTop="8dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sản phẩm tương tự"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:padding="8dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSanPhamTuongTu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+
+        </LinearLayout>
+
+
+    </ScrollView>
+
+    <!-- Nút dưới cùng -->
+    <LinearLayout
+        android:id="@+id/bottomButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:layout_alignParentBottom="true"
+        android:background="#FFFFFF"
+        android:elevation="4dp"
+        >
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:background="@drawable/button_bg"
+            android:id="@+id/btnthemgiohang"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:text="Thêm Giỏ Hàng"
+            android:drawableLeft="@drawable/giohang1"
+            android:drawableTint="#E91E63"
+            android:textColor="#FFFFFF"
+
+            android:paddingLeft="16dp"
+            android:layout_marginEnd="8dp"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:background="@drawable/button_bg"
+            android:id="@+id/btnmuangay"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:text="Mua Ngay"
+            android:textColor="#FFFFFF"
+
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+</RelativeLayout>

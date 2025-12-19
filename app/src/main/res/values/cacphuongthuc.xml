@@ -1,0 +1,9 @@
+<resources>
+    <string-array name="phuong_thuc_thanh_toan">
+        <item>Thanh toán khi nhận hàng (COD)</item>
+    </string-array>
+
+    <string-array name="phuong_thuc_van_chuyen">
+        <item>Giao hàng tiêu chuẩn</item>
+    </string-array>
+</resources>

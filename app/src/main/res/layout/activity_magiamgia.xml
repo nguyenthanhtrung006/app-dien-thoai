@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MagiamgiaActivity">
+
+    <TextView
+        android:id="@+id/tieudema"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Mã giảm giá"
+        android:textSize="40dp"
+        android:textColor="@color/green"
+        android:gravity="center"
+        android:textStyle="bold"
+        />
+
+
+
+    <TextView
+        android:id="@+id/tvMaGiamGia1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mã giảm giá: GIAM10"
+        android:textColor="@color/mauxamdam"
+        android:textSize="25dp"
+        android:layout_marginTop="20dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.078"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_below="@id/tieudema"
+        />
+    <TextView
+        android:id="@+id/tvMaGiamGia2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mã giảm giá: GIAM20"
+        android:textColor="@color/mauhong1"
+        android:textSize="25dp"
+        android:layout_below="@id/tvMaGiamGia1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.078"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+
+        />
+    <TextView
+        android:id="@+id/tvMaGiamGia3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mã giảm giá: VIP30"
+        android:textColor="@color/green"
+        android:textSize="25dp"
+        android:layout_below="@id/tvMaGiamGia2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.078"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+
+        />
+
+</RelativeLayout>
