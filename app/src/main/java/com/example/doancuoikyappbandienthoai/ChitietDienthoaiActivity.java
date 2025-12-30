@@ -57,6 +57,10 @@ public class ChitietDienthoaiActivity extends AppCompatActivity implements View.
     ArrayList<DIENTHOAI> dienthoaiArrayList = new ArrayList<>();
     DienthoaiAdapter dienthoaiAdapter;
 
+    int giaGoc;          // giá ban đầu
+    int giaHienTai;      // giá sau khi chọn GB
+
+
 
 
     @Override
@@ -77,6 +81,8 @@ public class ChitietDienthoaiActivity extends AppCompatActivity implements View.
         setupDanhGiaRecycler();
         loadDanhGia();
         loadSanPhamtuongtu(dienthoai);
+        loadSpinnerDungLuong();
+
 
 
         binding.buttomback.setOnClickListener(this);
@@ -115,6 +121,58 @@ public class ChitietDienthoaiActivity extends AppCompatActivity implements View.
 
 
     }
+
+    private void loadSpinnerDungLuong() {
+        ArrayList<String> list = new ArrayList<>();
+        list.add("64GB");
+        list.add("128GB (+2.000.000đ)");
+        list.add("256GB (+4.000.000đ)");
+
+        binding.spinnerDungLuong.setAdapter(
+                new android.widget.ArrayAdapter<>(
+                        this,
+                        android.R.layout.simple_spinner_dropdown_item,
+                        list
+                )
+        );
+
+        giaGoc = dienthoai.gia;
+        giaHienTai = giaGoc;
+
+        binding.spinnerDungLuong.setOnItemSelectedListener(
+                new android.widget.AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onItemSelected(
+                            android.widget.AdapterView<?> parent,
+                            View view,
+                            int position,
+                            long id) {
+
+                        if (position == 0) {
+                            giaHienTai = giaGoc;
+                        } else if (position == 1) {
+                            giaHienTai = giaGoc + 2000000;
+                        } else if (position == 2) {
+                            giaHienTai = giaGoc + 4000000;
+                        }
+
+                        binding.tvgiaban.setText(
+                                NumberFormat.getNumberInstance()
+                                        .format(giaHienTai) + " đ"
+                        );
+                    }
+
+                    @Override
+                    public void onNothingSelected(android.widget.AdapterView<?> parent) {}
+                }
+        );
+    }
+
+
+
+
+
+
 
     private void loadSanPhamtuongtu(DIENTHOAI kiemtradienthoai) {
         dienthoaiArrayList.clear();
@@ -391,7 +449,12 @@ public class ChitietDienthoaiActivity extends AppCompatActivity implements View.
             try {
 
                 int soluong = Integer.parseInt(binding.soluongmuaChitietSpinner.getSelectedItem().toString());
+
+
                 updateNumberItems(soluong);
+
+
+
                 if (dienthoai != null) {
 
 
@@ -430,6 +493,12 @@ public class ChitietDienthoaiActivity extends AppCompatActivity implements View.
                     intent.putExtra("gia", dienthoai.gia);
                     intent.putExtra("soluong", soluong);
                     intent.putExtra("hinhanh", dienthoai.hinhanh);
+
+
+                    intent.putExtra("gia", giaHienTai);
+                    intent.putExtra("dungluong",
+                            binding.spinnerDungLuong.getSelectedItem().toString());
+
 
                     startActivity(intent);
                 } else {
@@ -500,6 +569,12 @@ public class ChitietDienthoaiActivity extends AppCompatActivity implements View.
                 params.put("masp", String.valueOf(masp));
                 params.put("soluong", String.valueOf(soluong));
                 params.put("email", SERVER.user.email); // Dùng email của user đã đăng nhập
+
+
+
+                params.put("gia", String.valueOf(giaHienTai));
+                params.put("dungluong", binding.spinnerDungLuong.getSelectedItem().toString());
+
                 return params;
             }
         };

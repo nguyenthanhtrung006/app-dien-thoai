@@ -16,6 +16,7 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.example.doancuoikyappbandienthoai.ADAPTER.CartAdapter;
 import com.example.doancuoikyappbandienthoai.MODEL.CHITIETGIOHANG;
+import com.example.doancuoikyappbandienthoai.MainActivity;
 import com.example.doancuoikyappbandienthoai.R;
 import com.example.doancuoikyappbandienthoai.SERVER;
 import com.example.doancuoikyappbandienthoai.ThanhToanActivity;
@@ -56,16 +57,90 @@ public class CartFragment extends Fragment {
 
         loadGioHang();
 
+//        ghbinding.btnmuahang.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                if (arrlistchitietgiohang.isEmpty()) {
+//                    Toast.makeText(getContext(), "Giỏ hàng trống!", Toast.LENGTH_SHORT).show();
+//                    return;
+//                }
+//                startActivity(new Intent(getContext(), ThanhToanActivity.class));
+//            }
+//        });
+
+        // Nút mua hàng
         ghbinding.btnmuahang.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (arrlistchitietgiohang.isEmpty()) {
-                    Toast.makeText(getContext(), "Giỏ hàng trống!", Toast.LENGTH_SHORT).show();
+                ArrayList<CHITIETGIOHANG> listChon = new ArrayList<>();
+                for (CHITIETGIOHANG item : arrlistchitietgiohang) {
+                    if (item.isSelected) listChon.add(item);
+                }
+
+                if (listChon.isEmpty()) {
+                    Toast.makeText(getContext(), "Vui lòng chọn sản phẩm để thanh toán", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                startActivity(new Intent(getContext(), ThanhToanActivity.class));
+
+                // Truyền danh sách sản phẩm đã chọn sang ThanhToanActivity
+                Intent intent = new Intent(getContext(), ThanhToanActivity.class);
+                JSONArray arr = new JSONArray();
+                try {
+                    for (CHITIETGIOHANG item : listChon) {
+                        JSONObject obj = new JSONObject();
+                        obj.put("magio", item.magio);
+                        obj.put("masp", item.masp);
+                        obj.put("soluong", item.soluong);
+                        obj.put("tensp", item.tensp);
+                        obj.put("gia", item.gia);
+                        obj.put("hinhanh", item.hinhanh);
+                        obj.put("email", item.email);
+                        arr.put(obj);
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+
+                intent.putExtra("gioHangListJSON", arr.toString());
+                intent.putExtra("isMuaNgay", true); // đánh dấu là mua ngay các sản phẩm đã chọn
+                startActivity(intent);
+
+
+                // --- CẬP NHẬT GIỎ HÀNG SAU KHI MUA ---
+                // arrlistchitietgiohang.removeAll(listChon);
+                // if (ghadapter != null) ghadapter.notifyDataSetChanged();
+
+//                // --- CẬP NHẬT ITEM TOTAL VÀ BADGE ---
+//                SERVER.itemTotal -= listChon.size();
+//                if (SERVER.itemTotal < 0) SERVER.itemTotal = 0;
+//                ((MainActivity) getActivity()).capNhatBadge();
+
+                int tongSoLuongChon = 0;
+                for (CHITIETGIOHANG item : listChon) {
+                    tongSoLuongChon += item.soluong; // tính tổng số lượng thực của sản phẩm đã chọn
+                }
+                // SERVER.itemTotal -= tongSoLuongChon;
+                // if (SERVER.itemTotal < 0) SERVER.itemTotal = 0;
+
+// Cập nhật badge và lưu SharedPreferences
+                ((MainActivity) getActivity()).capNhatBadge();
+
+
+                // Cập nhật tổng tiền
+                tinhTongTien();
+
+
+
             }
+
         });
+
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        loadGioHang();
     }
 
     private void loadGioHang() {
@@ -73,9 +148,10 @@ public class CartFragment extends Fragment {
         Response.Listener<JSONArray> thanhcong = new Response.Listener<JSONArray>() {
             @Override
             public void onResponse(JSONArray response) {
-               //  arrlistchitietgiohang.clear();
+               arrlistchitietgiohang.clear();
                 try {
                     int tongTien = 0;
+                    int tongSoLuong = 0; // tổng số lượng tất cả sản phẩm
                     for (int i = 0; i < response.length(); i++) {
                         JSONObject giohang = response.getJSONObject(i);
                         CHITIETGIOHANG gh = new CHITIETGIOHANG(
@@ -89,12 +165,30 @@ public class CartFragment extends Fragment {
                         );
                         arrlistchitietgiohang.add(gh);
                         tongTien += gh.gia * gh.soluong;
+                        tongSoLuong += gh.soluong; // cộng số lượng sản phẩm
                     }
+                    // Cập nhật SERVER.itemTotal đúng với dữ liệu server
+                    SERVER.itemTotal = tongSoLuong;
+                    ((MainActivity) getActivity()).capNhatBadge(); // cập nhật badge
+
 
                     ghadapter = new CartAdapter(getContext(), arrlistchitietgiohang, new CartAdapter.OnCartChangeListener() {
                         @Override
                         public void onCartChanged() {
+
                             tinhTongTien();
+
+
+
+                            // đồng thời cập nhật tổng số lượng khi tăng/giảm sản phẩm
+                            int tongSL = 0;
+                            for (CHITIETGIOHANG item : arrlistchitietgiohang) {
+                                tongSL += item.soluong;
+                            }
+                            SERVER.itemTotal = tongSL;
+                            ((MainActivity) getActivity()).capNhatBadge();
+
+
                         }
                     });
                     ghbinding.rvGiohang.setAdapter(ghadapter);
@@ -128,11 +222,20 @@ public class CartFragment extends Fragment {
 
 
 
-    private void tinhTongTien() {
-        int tongTien = 0;
-        for (CHITIETGIOHANG item : arrlistchitietgiohang) {
+//    private void tinhTongTien() {
+//        int tongTien = 0;
+//        for (CHITIETGIOHANG item : arrlistchitietgiohang) {
+//            tongTien += item.gia * item.soluong;
+//        }
+//        ghbinding.tvtongtiensp.setText(NumberFormat.getNumberInstance().format(tongTien) + " đ");
+//    }
+private void tinhTongTien() {
+    int tongTien = 0;
+    for (CHITIETGIOHANG item : arrlistchitietgiohang) {
+        if (item.isSelected) { // chỉ tính các sản phẩm được chọn
             tongTien += item.gia * item.soluong;
         }
-        ghbinding.tvtongtiensp.setText(NumberFormat.getNumberInstance().format(tongTien) + " đ");
     }
+    ghbinding.tvtongtiensp.setText(NumberFormat.getNumberInstance().format(tongTien) + " đ");
+}
 }

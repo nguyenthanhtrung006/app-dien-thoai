@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class DautichchoxacnhanActivity extends AppCompatActivity {
     Button btnBack;
+    Button btnquayvotrangchoxn;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -17,6 +19,8 @@ public class DautichchoxacnhanActivity extends AppCompatActivity {
 
         // Khởi tạo nút
         btnBack = findViewById(R.id.btnBack);
+        btnquayvotrangchoxn = findViewById(R.id.btnquayvotrangchoxn);
+
 
         // Bắt sự kiện nhấn nút
         btnBack.setOnClickListener(new View.OnClickListener() {
@@ -28,5 +32,19 @@ public class DautichchoxacnhanActivity extends AppCompatActivity {
                 finish();
             }
         });
+
+        btnquayvotrangchoxn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Quay lại MainActivity
+                Intent intent = new Intent(DautichchoxacnhanActivity.this,  ChoXacNhanActivity.class);
+                startActivity(intent);
+                finish();
+
+            }
+        });
+
+
     }
 }
+

@@ -82,26 +82,42 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-                <LinearLayout
-                    android:id="@+id/layoutChoXacNhan"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:layout_weight="1"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content">
-                    <ImageView
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="20dp"
+                    >
 
-                        android:src="@drawable/choxacnhan"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"/>
+                    <LinearLayout
+                        android:id="@+id/layoutChoXacNhan"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <ImageView
+                            android:src="@drawable/choxacnhan"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Chờ xác nhận"
+                            android:textSize="12sp"
+                            android:gravity="center"
+                            android:textColor="@color/white"/>
+                    </LinearLayout>
+
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Chờ xác nhận"
+                        android:id="@+id/badgeDonHangCho"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="end|top"
+                        android:background="@drawable/bg_badge"
+                        android:textColor="@android:color/white"
                         android:textSize="12sp"
                         android:gravity="center"
-                        android:textColor="@color/white"/>
-                </LinearLayout>
+                        android:visibility="gone"/> <!-- ẩn khi số lượng = 0 -->
+                </FrameLayout>
 
                 <LinearLayout
                     android:id="@+id/layoutDangGiao"

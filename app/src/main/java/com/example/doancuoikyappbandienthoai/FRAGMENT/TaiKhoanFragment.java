@@ -22,6 +22,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.doancuoikyappbandienthoai.CaiDatTaiKhoanActivity;
+import com.example.doancuoikyappbandienthoai.ChoXacNhanActivity;
 import com.example.doancuoikyappbandienthoai.DangNhapActivity;
 import com.example.doancuoikyappbandienthoai.MagiamgiaActivity;
 import com.example.doancuoikyappbandienthoai.R;
@@ -64,6 +65,9 @@ public class TaiKhoanFragment extends Fragment {
 
 
 
+        binding.layoutChoXacNhan.setOnClickListener(v -> {
+            startActivity(new Intent(getActivity(), ChoXacNhanActivity.class));
+        });
 
         binding.tvViVoucher.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -85,14 +89,38 @@ public class TaiKhoanFragment extends Fragment {
                 startActivity(new Intent(getActivity(), CaiDatTaiKhoanActivity.class));
             }
         });
+//
+//        binding.tvDangXuat.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                SERVER.itemTotal = 0;
+//                Toast.makeText(getContext(), "Đăng xuất thành công!", Toast.LENGTH_SHORT).show();
+//                startActivity(new Intent(getActivity(), DangNhapActivity.class));
+//                getActivity().finish();
+//            }
+//        });
 
         binding.tvDangXuat.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
+                // ❗ XÓA TRẠNG THÁI LOGIN
+                SharedPreferences pref = getActivity()
+                        .getSharedPreferences("LOGIN_STATE", getActivity().MODE_PRIVATE);
+                pref.edit().clear().apply();
+
+                // (nếu dùng Firebase)
+                // FirebaseAuth.getInstance().signOut();
+
                 SERVER.itemTotal = 0;
-                Toast.makeText(getContext(), "Đăng xuất thành công!", Toast.LENGTH_SHORT).show();
-                startActivity(new Intent(getActivity(), DangNhapActivity.class));
-                getActivity().finish();
+
+                Toast.makeText(getContext(),
+                        "Đăng xuất thành công!",
+                        Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent(getActivity(), DangNhapActivity.class);
+                startActivity(intent);
+                getActivity().finishAffinity(); // ❗ DIỆT STACK
             }
         });
 

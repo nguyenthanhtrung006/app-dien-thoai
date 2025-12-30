@@ -64,12 +64,22 @@ public class DangNhapActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+
+        // ✅ KIỂM TRA ĐÃ LOGIN CHƯA
+        SharedPreferences prefLogin = getSharedPreferences("LOGIN_STATE", MODE_PRIVATE);
+        if (prefLogin.getBoolean("isLoggedIn", false)) {
+            startActivity(new Intent(this, MainActivity.class));
+            finish();
+            return;
+        }
+
+
+
         dangNhapBinding = ActivityDangNhapBinding.inflate(getLayoutInflater());
         setContentView(dangNhapBinding.getRoot());
 
-
         sharedPreferences = getSharedPreferences("nguoidung2",MODE_PRIVATE);
-
 
 //    private void verifyOTPcode(String codesms) {
 //        PhoneAuthCredential phoneAuthCredential = PhoneAuthProvider.getCredential(OTPServer,codesms);
@@ -95,7 +105,6 @@ public class DangNhapActivity extends AppCompatActivity {
 
 
 
-
         if(sharedPreferences.getString("email",null)!=null )
         {
 
@@ -103,6 +112,7 @@ public class DangNhapActivity extends AppCompatActivity {
             dangNhapBinding.dnMatKhau.setText(sharedPreferences.getString("matkhau",""));
 
         }
+
 
 
 

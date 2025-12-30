@@ -5,6 +5,7 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CompoundButton;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -18,6 +19,7 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import com.example.doancuoikyappbandienthoai.MODEL.CHITIETGIOHANG;
+import com.example.doancuoikyappbandienthoai.MainActivity;
 import com.example.doancuoikyappbandienthoai.R;
 import com.example.doancuoikyappbandienthoai.SERVER;
 import com.example.doancuoikyappbandienthoai.databinding.ItemGiohangBinding;
@@ -60,6 +62,8 @@ public class CartAdapter extends RecyclerView.Adapter<ViewHolder> {
         holder.binding.tvGiaSanPhamGioHang.setText(NumberFormat.getNumberInstance().format(item.gia) + " đ");
         holder.binding.tvSoLuong.setText(String.valueOf(item.soluong));
 
+       // holder.binding.tvDungLuong.setText(item.dungluong);
+
         Picasso.get()
                 .load(SERVER.server_img + item.hinhanh)
                 .placeholder(R.drawable.no_image)
@@ -77,6 +81,7 @@ public class CartAdapter extends RecyclerView.Adapter<ViewHolder> {
             public void onClick(View v) {
                 xoaSanPham(item.masp, position, v);
             }
+
         });
 
 
@@ -86,6 +91,11 @@ public class CartAdapter extends RecyclerView.Adapter<ViewHolder> {
                 item.soluong++;
                 holder.binding.tvSoLuong.setText(String.valueOf(item.soluong));
                 capNhatSoLuong(item.masp, item.soluong);
+
+
+                SERVER.itemTotal++; // tăng tổng số lượng giỏ hàng
+                ((MainActivity) context).capNhatBadge();
+
                 holder.binding.btnGiamSoLuong.setEnabled(true);
                 if (listener != null) listener.onCartChanged();
             }
@@ -99,12 +109,37 @@ public class CartAdapter extends RecyclerView.Adapter<ViewHolder> {
                     item.soluong--;
                     holder.binding.tvSoLuong.setText(String.valueOf(item.soluong));
                     capNhatSoLuong(item.masp, item.soluong);
+
+                    SERVER.itemTotal--; // giảm tổng số lượng giỏ hàng
+                    if (SERVER.itemTotal < 0) SERVER.itemTotal = 0;
+                    ((MainActivity) context).capNhatBadge();
+
                     holder.binding.btnGiamSoLuong.setEnabled(item.soluong > 1);
                     if (listener != null) listener.onCartChanged();
                 } else {
                     Snackbar.make(holder.binding.getRoot(), "Số lượng tối thiểu là 1", Snackbar.LENGTH_SHORT).show();
                 }
 
+            }
+        });
+
+//        holder.binding.checkboxchonsp.setChecked(item.isSelected);
+//       // holder.binding.checkboxchonsp.setOnClickListener((buttonVi));
+//
+//        holder.binding.checkboxchonsp.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+//            @Override
+//            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+//                item.isSelected = isChecked;
+//                if (listener != null) listener.onCartChanged(); // cập nhật tổng tiền
+//            }
+//        });
+
+
+        holder.binding.checkboxchonsp.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                item.isSelected = isChecked;
+                if (listener != null) listener.onCartChanged(); // để cập nhật tổng tiền nếu muốn
             }
         });
 
@@ -157,13 +192,26 @@ public class CartAdapter extends RecyclerView.Adapter<ViewHolder> {
 
 
     private void xoaSanPham(int masp, int position, @NonNull View v) {
-
+        CHITIETGIOHANG item = arrlistchitietgiohang.get(position); // lấy item từ position
         Response.Listener<String> thanhcong = new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
                 arrlistchitietgiohang.remove(position);
                 notifyItemRemoved(position);
                 Toast.makeText(context, "Đã xóa sản phẩm", Toast.LENGTH_SHORT).show();
+
+
+//                // --- CẬP NHẬT ITEM TOTAL VÀ BADGE ---
+//                SERVER.itemTotal--;
+//                if (SERVER.itemTotal < 0) SERVER.itemTotal = 0;
+//                ((MainActivity) context).capNhatBadge();
+
+
+                // --- Trừ đúng số lượng sản phẩm khỏi tổng ---
+                SERVER.itemTotal -= item.soluong;
+                if (SERVER.itemTotal < 0) SERVER.itemTotal = 0;
+                ((MainActivity) context).capNhatBadge();
+
 
                 if (listener != null) {
                     listener.onCartChanged();

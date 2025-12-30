@@ -61,13 +61,26 @@
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnBack"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_width="355dp"
+            android:layout_height="56dp"
             android:background="@drawable/button_bg"
             android:text="Quay lại trang Home "
-            android:textSize="20dp"
-            android:textColor="@color/Yellow" />
+            android:textColor="@color/Yellow"
+            android:textSize="20dp" />
+
     </RelativeLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnquayvotrangchoxn"
+        android:layout_width="355dp"
+        android:layout_height="56dp"
+        android:layout_above="@+id/bottomButtons"
+        android:layout_marginStart="0dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/button_bg"
+        android:text="VÀO TRANG CHỜ XÁC NHẬN"
+        android:textColor="@color/Yellow"
+        android:textSize="20dp" />
 
 
 </RelativeLayout>

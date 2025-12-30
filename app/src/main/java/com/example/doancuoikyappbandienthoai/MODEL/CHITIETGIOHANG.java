@@ -9,6 +9,8 @@ public class CHITIETGIOHANG {
     public int gia;
     public String hinhanh;
 
+
+
     public CHITIETGIOHANG(int magio, int masp, int soluong, String tensp, int gia, String hinhanh,String email) {
         this.magio = magio;
         this.masp = masp;
@@ -17,7 +19,10 @@ public class CHITIETGIOHANG {
         this.gia = gia;
         this.hinhanh = hinhanh;
         this.email = email;
+
     }
+    public boolean isSelected = false; // mặc định không chọn
+
 
 
 }

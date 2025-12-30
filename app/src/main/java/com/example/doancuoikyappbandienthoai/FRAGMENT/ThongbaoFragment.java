@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.doancuoikyappbandienthoai.ADAPTER.ThongBaoAdapter;
 import com.example.doancuoikyappbandienthoai.MODEL.THONGBAO;
+import com.example.doancuoikyappbandienthoai.MainActivity;
 import com.example.doancuoikyappbandienthoai.databinding.ThongbaoFragmentLayoutBinding;
 
 import java.util.ArrayList;
@@ -54,7 +55,8 @@ public class ThongbaoFragment extends Fragment {
 
         // Lấy dữ liệu từ SharedPreferences
         SharedPreferences prefs = requireActivity().getSharedPreferences("ThongBaoPrefs", Context.MODE_PRIVATE);
-        String jsonStr = prefs.getString("listThongBao", null);
+         String jsonStr = prefs.getString("listThongBao", null);
+       // String jsonStr = prefs.getString("listThongBao", "[]");
 
         try {
             ArrayList<THONGBAO> tempList = new ArrayList<>();
@@ -74,6 +76,16 @@ public class ThongbaoFragment extends Fragment {
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        // gọi MainActivity để cập nhật badge
+        if (getActivity() instanceof MainActivity) {
+            MainActivity main = (MainActivity) getActivity();
+            main.capNhatBadgeThongBao(thongBaoList.size()); // thongBaoList là danh sách hiện tại
+        }
+
+
+
+
     }
 
     private void xoaTatCaThongBao() {
@@ -81,10 +93,27 @@ public class ThongbaoFragment extends Fragment {
         SharedPreferences prefs = requireActivity().getSharedPreferences("ThongBaoPrefs", Context.MODE_PRIVATE);
         prefs.edit().remove("listThongBao").apply();
 
-
+//
+//        thongBaoList.clear();
+//        thongBaoAdapteradapter.notifyDataSetChanged();
+        // xóa tất cả
         thongBaoList.clear();
         thongBaoAdapteradapter.notifyDataSetChanged();
 
+// cập nhật badge
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).capNhatBadgeThongBao(0);
+        }
+
+//        if (getActivity() instanceof MainActivity) {
+//            ((MainActivity) getActivity()).capNhatBadgeThongBao(thongBaoList.size());
+//        }
+
+
+
         Toast.makeText(getContext(), "Đã xóa tất cả thông báo", Toast.LENGTH_SHORT).show();
     }
+
+
 }
+

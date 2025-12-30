@@ -26,7 +26,7 @@ public class ThongTinDatHangThanhCongActivity extends AppCompatActivity {
     private CartAdapter adapter;
 
     private int phanTramGiam = 0;
-    private int phiVC = 0;
+    private int phiVanChuyen = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,7 +54,7 @@ public class ThongTinDatHangThanhCongActivity extends AppCompatActivity {
         String sdt = intent.getStringExtra("sdt");
         String phuongThucVC = intent.getStringExtra("phuongThucVanChuyen");
         int tongTienCuoi = intent.getIntExtra("tongTienCuoi", 0);
-        phiVC = intent.getIntExtra("phiVC", 0);
+        phiVanChuyen = intent.getIntExtra("phiVanChuyen", 0);
         phanTramGiam = intent.getIntExtra("phanTramGiam", 0);
 
 
@@ -62,7 +62,12 @@ public class ThongTinDatHangThanhCongActivity extends AppCompatActivity {
         binding.tvDiaChiKH.setText("Địa chỉ: " + diachi);
         binding.tvSDTKH.setText("SĐT: " + sdt);
         binding.tvMaGiamGia.setText("Mã giảm giá: " + (phanTramGiam > 0 ? "Đã giảm " + phanTramGiam + "%" : "Không"));
-        binding.tvPhuongThucVanChuyen.setText("Phương thức vận chuyển: " + phuongThucVC + " (Phí: " + NumberFormat.getNumberInstance().format(phiVC) + " đ)");
+        //binding.tvPhuongThucVanChuyen.setText("Phương thức vận chuyển: " + phuongThucVC + " (Phí: " + NumberFormat.getNumberInstance().format(phiVC) + " đ)");
+        binding.tvPhuongThucVanChuyen.setText(
+                "Phương thức vận chuyển: " + phuongThucVC +
+                        " (Phí: " + NumberFormat.getNumberInstance().format(phiVanChuyen) + " đ)"
+        );
+
         binding.tvTongTienThanhToan.setText("Tổng tiền: " + NumberFormat.getNumberInstance().format(tongTienCuoi) + " đ");
 
 
@@ -73,6 +78,7 @@ public class ThongTinDatHangThanhCongActivity extends AppCompatActivity {
                 JSONArray arr = new JSONArray(gioHangListJSON);
                 for (int i = 0; i < arr.length(); i++) {
                     JSONObject gh = arr.getJSONObject(i);
+                    String dungLuong = gh.has("dungluong") ? gh.getString("dungluong") : "";
                     CHITIETGIOHANG ct = new CHITIETGIOHANG(
                             0,
                             gh.getInt("masp"),
@@ -80,7 +86,9 @@ public class ThongTinDatHangThanhCongActivity extends AppCompatActivity {
                             gh.getString("tensp"),
                             gh.getInt("gia"),
                             gh.getString("hinhanh"),
+
                             ""
+
                     );
                     gioHangList.add(ct);
                 }
@@ -110,7 +118,9 @@ public class ThongTinDatHangThanhCongActivity extends AppCompatActivity {
         String noidung = "Sản phẩm: " + danhSachSP +
                 "\nTổng tiền: " + NumberFormat.getNumberInstance().format(tongTienCuoi) + " đ" +
                 "\nMã giảm giá: " + (phanTramGiam > 0 ? "Đã giảm " + phanTramGiam + "%" : "Không") +
-                "\nPhí vận chuyển: " + NumberFormat.getNumberInstance().format(phiVC) + " đ";
+                //"\nPhí vận chuyển: " + NumberFormat.getNumberInstance().format(phiVC) + " đ";
+                "\nPhí vận chuyển: " + NumberFormat.getNumberInstance().format(phiVanChuyen) + " đ";
+
 
         String thoigian = new java.text.SimpleDateFormat("HH:mm dd/MM/yyyy")
                 .format(new java.util.Date());

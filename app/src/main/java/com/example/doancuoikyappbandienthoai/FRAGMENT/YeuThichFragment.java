@@ -62,6 +62,9 @@ public class YeuThichFragment extends Fragment {
 //        LocalBroadcastManager.getInstance(getContext()).registerReceiver(updateReceiver,
 //                new IntentFilter("capnhat_yeuthich"));
 //
+        LocalBroadcastManager.getInstance(getContext())
+                .registerReceiver(reloadReceiver,
+                        new IntentFilter("reload_yeuthich"));
 
 
     }
@@ -94,7 +97,7 @@ public class YeuThichFragment extends Fragment {
 
                             // ✅ GỬI SỐ LƯỢNG LÊN ICON
                             Intent intent = new Intent("capnhat_yeuthich");
-                            // intent.putExtra("action", "set");
+                            intent.putExtra("action", "set");
                             intent.putExtra("count", dsYeuThich.size());
                             LocalBroadcastManager.getInstance(getContext()).sendBroadcast(intent);
 
@@ -128,6 +131,22 @@ public class YeuThichFragment extends Fragment {
 //            loadYeuThich();
 //        }
 //    };
+private final BroadcastReceiver reloadReceiver = new BroadcastReceiver() {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        loadYeuThich(); // load lại danh sách yêu thích
+    }
+};
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        LocalBroadcastManager.getInstance(getContext())
+                .unregisterReceiver(reloadReceiver);
+    }
+
+
+
 
 
 

@@ -1,5 +1,10 @@
 package com.example.doancuoikyappbandienthoai.FRAGMENT;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -12,6 +17,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.Fragment;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -104,8 +110,14 @@ public class HomeFragment extends Fragment  {
             }
         });
 
+        //1
+        LocalBroadcastManager.getInstance(requireContext())
+                .registerReceiver(capNhatTimHomeReceiver,
+                        new IntentFilter("capnhat_tim_home"));
 
-}
+
+
+    }
 
 
 
@@ -169,6 +181,9 @@ private void loadViewFlipper() {
                             JSONObject rowdienthoai = jsonArray.getJSONObject(i);
 
                             dienthoai.maSp = rowdienthoai.getString("masp");
+                            SharedPreferences pref = getContext().getSharedPreferences("YEUTHICH", Context.MODE_PRIVATE);
+                            dienthoai.yeuThich = pref.getBoolean("yt_" + dienthoai.maSp, false);
+
                             dienthoai.tenSp = rowdienthoai.getString("tensp");
                             dienthoai.gia = rowdienthoai.getInt("gia");
                             dienthoai.mota = rowdienthoai.getString("mota");
@@ -284,6 +299,40 @@ private void loadViewFlipper() {
     }
 
 
+    private final BroadcastReceiver capNhatTimHomeReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            String masp = intent.getStringExtra("masp");
+            boolean yeuThich = intent.getBooleanExtra("yeuThich", false);
+
+
+            // cập nhật danh sách bán chạy
+            for (DIENTHOAI sp : dienthoaiBanchayArray) {
+                if (sp.maSp.equals(masp)) {
+                    sp.yeuThich = yeuThich;
+                }
+            }
+
+            // cập nhật danh sách mới
+            for (DIENTHOAI sp : dienthoaiMoiArray) {
+                if (sp.maSp.equals(masp)) {
+                    sp.yeuThich = yeuThich;
+                }
+            }
+
+            if (dienthoaibanchayAdapter != null)
+                dienthoaibanchayAdapter.notifyDataSetChanged();
+
+            if (dienthoaimoiyAdapter != null)
+                dienthoaimoiyAdapter.notifyDataSetChanged();
+        }
+
+    };
+
+
+
+
+
     private void loadHangsx() {
 
         HangdienthoaiAdapter = new HangdienthoaiAdapter(getContext(), hangsxArr);
@@ -324,6 +373,21 @@ private void loadViewFlipper() {
 
     }
 
+
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        LocalBroadcastManager.getInstance(requireContext())
+                .unregisterReceiver(capNhatTimHomeReceiver);
+    }
+
+
 }
+
+
+
+
+
 
 

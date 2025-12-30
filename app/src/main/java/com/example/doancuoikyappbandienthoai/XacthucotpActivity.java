@@ -1,7 +1,10 @@
 package com.example.doancuoikyappbandienthoai;
 
+import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -9,6 +12,8 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -96,7 +101,16 @@ public class XacthucotpActivity extends AppCompatActivity {
             }
         });
 
-    }
+        // xin quyền  chạy  cho firebaseCloudMessaingService
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O){
+            if( ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)  != PackageManager.PERMISSION_GRANTED);{
+
+
+                ActivityCompat.requestPermissions(this,new String[]{Manifest.permission.POST_NOTIFICATIONS},111);
+            }
+
+        }
+}
 
     private void verifyOTPcode(String codesms) {
         PhoneAuthCredential phoneAuthCredential = PhoneAuthProvider.getCredential(OTPServer,codesms);

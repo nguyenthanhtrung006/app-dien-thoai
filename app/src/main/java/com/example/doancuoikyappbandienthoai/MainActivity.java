@@ -67,6 +67,11 @@ public class MainActivity extends AppCompatActivity {
     int soLuongYeuThich = 0;
 
 
+    BadgeDrawable badgeThongBao;
+    int soLuongThongBao = 0; // số thông báo hiện tại
+
+
+
 
 
 
@@ -84,6 +89,11 @@ public class MainActivity extends AppCompatActivity {
         mainBinding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(mainBinding.getRoot());
 
+
+
+
+
+
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                 != PackageManager.PERMISSION_GRANTED) {
 
@@ -92,6 +102,8 @@ public class MainActivity extends AppCompatActivity {
                     101
             );
         }
+
+
 
 
         android.content.IntentFilter filter = new android.content.IntentFilter();
@@ -141,6 +153,11 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
+        SharedPreferences sp = getSharedPreferences("giohang", MODE_PRIVATE);
+        SERVER.itemTotal = sp.getInt("itemTotal", 0); // mặc định 0 nếu chưa có
+
+        // Cập nhật badge ngay khi app mở
+        capNhatBadge();
 
         setSupportActionBar(mainBinding.apptoolbar);
         ActionBarDrawerToggle actionBarDrawerToggle = new ActionBarDrawerToggle(this,
@@ -181,6 +198,16 @@ public class MainActivity extends AppCompatActivity {
         // load
         loadViewPage2();
 
+        // 👉 NHẬN intent từ notification
+        if (getIntent() != null) {
+            String fragment = getIntent().getStringExtra("open_fragment");
+            if ("thongbao".equals(fragment)) {
+                mainBinding.viewpager2.setCurrentItem(3); // index ThongbaoFragment
+                mainBinding.bottonNavigationView.setSelectedItemId(R.id.mnthongbao);
+            }
+        }
+
+
 
 
 
@@ -189,6 +216,12 @@ public class MainActivity extends AppCompatActivity {
                 .getOrCreateBadge(R.id.mnyeuthich);
 
         badgeYeuThich.setVisible(false);
+
+
+        // Tạo badge cho Thông Báo
+        badgeThongBao = mainBinding.bottonNavigationView.getOrCreateBadge(R.id.mnthongbao);
+        badgeThongBao.setVisible(false); // mặc định ẩn
+
 
 
 
@@ -354,7 +387,13 @@ public class MainActivity extends AppCompatActivity {
             badgeDrawable.setVisible(SERVER.itemTotal != 0);
             badgeDrawable.setNumber(SERVER.itemTotal);
         }
+        // --- LƯU SỐ LƯỢNG VÀO SHARED PREFERENCES ---
+        SharedPreferences sp = getSharedPreferences("giohang", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sp.edit();
+        editor.putInt("itemTotal", SERVER.itemTotal);
+        editor.apply();
     }
+
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -424,6 +463,32 @@ public class MainActivity extends AppCompatActivity {
             badgeYeuThich.setVisible(false);
         }
     }
+
+
+    public void capNhatBadgeThongBao(int soLuong) {
+        soLuongThongBao = soLuong;
+        if (badgeThongBao != null) {
+            if (soLuongThongBao > 0) {
+                badgeThongBao.setVisible(true);
+                badgeThongBao.setNumber(soLuongThongBao);
+            } else {
+                badgeThongBao.setVisible(false);
+            }
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+
+        String fragment = intent.getStringExtra("open_fragment");
+        if ("thongbao".equals(fragment)) {
+            mainBinding.viewpager2.setCurrentItem(3);
+            mainBinding.bottonNavigationView.setSelectedItemId(R.id.mnthongbao);
+        }
+    }
+
 
 
 

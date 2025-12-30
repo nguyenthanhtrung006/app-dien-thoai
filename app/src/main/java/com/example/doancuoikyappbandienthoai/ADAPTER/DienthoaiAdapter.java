@@ -84,20 +84,41 @@ public class DienthoaiAdapter extends RecyclerView.Adapter<DienthoaiViewHolder> 
         holder.imgYeuThich.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (sp.yeuThich) {
-                    XoaYeuThich(sp);
-                } else {
-                    ThemYeuThich(sp);
-                }
-                sp.yeuThich = !sp.yeuThich;
-                holder.imgYeuThich.setImageResource(sp.yeuThich ? R.drawable.iconytmau : R.drawable.iconytkomau);
-
-
-                notifyItemChanged(holder.getAdapterPosition());
+//                if (sp.yeuThich) {
+//                    XoaYeuThich(sp);
+//                } else {
+//                    ThemYeuThich(sp);
+//                }
+//                sp.yeuThich = !sp.yeuThich;
+//                holder.imgYeuThich.setImageResource(sp.yeuThich ? R.drawable.iconytmau : R.drawable.iconytkomau);
+//
+//
+//                notifyItemChanged(holder.getAdapterPosition());
 
 //                Intent intent = new Intent("capnhat_yeuthich");
 //                LocalBroadcastManager.getInstance(context).sendBroadcast(intent);
+                sp.yeuThich = !sp.yeuThich;
 
+                // 1️⃣ LƯU VÀO MÁY
+                SharedPreferences pref = context.getSharedPreferences("YEUTHICH", Context.MODE_PRIVATE);
+                pref.edit()
+                        .putBoolean("yt_" + sp.maSp, sp.yeuThich)
+                        .apply();
+
+                // 2️⃣ ĐỔI ICON
+                holder.imgYeuThich.setImageResource(
+                        sp.yeuThich ? R.drawable.iconytmau : R.drawable.iconytkomau
+                );
+
+                // 3️⃣ GỌI API nếu muốn
+                if (sp.yeuThich) {
+                    ThemYeuThich(sp);
+                } else {
+                    XoaYeuThich(sp);
+                }
+
+                // 4️⃣ reload item
+              //  notifyItemChanged(holder.getAdapterPosition());
 
 
             }
@@ -172,8 +193,17 @@ public class DienthoaiAdapter extends RecyclerView.Adapter<DienthoaiViewHolder> 
             @Override
             public void onResponse(String response) {
                     Toast.makeText(context,"Đã thêm vào yêu thích",Toast.LENGTH_SHORT).show();
+
+
+
                 Intent intent = new Intent("capnhat_yeuthich");
+                intent.putExtra("action", "add");
                 LocalBroadcastManager.getInstance(context).sendBroadcast(intent);
+
+                // reload danh sách
+                Intent reloadIntent = new Intent("reload_yeuthich");
+                LocalBroadcastManager.getInstance(context).sendBroadcast(reloadIntent);
+
 
             }
         };
@@ -200,6 +230,11 @@ public class DienthoaiAdapter extends RecyclerView.Adapter<DienthoaiViewHolder> 
             }
         };
         requestQueue.add(stringRequest);
+
+
+       // Intent intent = new Intent("reload_yeuthich");
+       // LocalBroadcastManager.getInstance(context).sendBroadcast(intent);
+
     }
 
 
@@ -215,8 +250,28 @@ public class DienthoaiAdapter extends RecyclerView.Adapter<DienthoaiViewHolder> 
             @Override
             public void onResponse(String response) {
                 Toast.makeText(context, "Đã xóa khỏi yêu thích", Toast.LENGTH_SHORT).show();
+
+
                 Intent intent = new Intent("capnhat_yeuthich");
+                intent.putExtra("action", "remove");
                 LocalBroadcastManager.getInstance(context).sendBroadcast(intent);
+
+
+
+//                Intent reloadIntent = new Intent("reload_yeuthich");
+//                LocalBroadcastManager.getInstance(context).sendBroadcast(reloadIntent);
+
+                // 1️⃣ Reload danh sách YeuThich
+                Intent reloadIntent = new Intent("reload_yeuthich");
+                LocalBroadcastManager.getInstance(context).sendBroadcast(reloadIntent);
+
+// 2️⃣ Báo Home đổi trạng thái tim
+                Intent homeIntent = new Intent("capnhat_tim_home");
+                homeIntent.putExtra("masp", sp.maSp);
+                homeIntent.putExtra("yeuThich", false);
+                LocalBroadcastManager.getInstance(context).sendBroadcast(homeIntent);
+
+
             }
         };
 
@@ -242,6 +297,9 @@ public class DienthoaiAdapter extends RecyclerView.Adapter<DienthoaiViewHolder> 
 
 
         requestQueue.add(stringRequest);
+
+
+
     }
 
 }

@@ -5,5 +5,7 @@
 
     <string-array name="phuong_thuc_van_chuyen">
         <item>Giao hàng tiêu chuẩn</item>
+        <item>Giao hàng nhanh </item>
+        <item>Giao hàng tiết kiệm </item>
     </string-array>
 </resources>
