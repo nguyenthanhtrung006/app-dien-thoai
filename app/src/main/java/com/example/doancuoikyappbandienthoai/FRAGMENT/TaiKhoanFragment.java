@@ -2,6 +2,8 @@ package com.example.doancuoikyappbandienthoai.FRAGMENT;
 
 
 
+import static android.content.Context.MODE_PRIVATE;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -29,6 +31,10 @@ import com.example.doancuoikyappbandienthoai.R;
 import com.example.doancuoikyappbandienthoai.SERVER;
 import com.example.doancuoikyappbandienthoai.TroGiupActivity;
 import com.example.doancuoikyappbandienthoai.databinding.TaikhoanFragmentLayoutBinding;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.io.ByteArrayOutputStream;
 
@@ -38,6 +44,10 @@ public class TaiKhoanFragment extends Fragment {
 
     ImageView imgAvatar;
     SharedPreferences luuAvatar;
+
+    private GoogleSignInClient googleSignInClient;
+
+
 
 
 
@@ -53,14 +63,33 @@ public class TaiKhoanFragment extends Fragment {
         View view = binding.getRoot();
 
 
-        SharedPreferences prefs = getActivity().getSharedPreferences("nguoidung2", Context.MODE_PRIVATE);
-        String hotenkh = prefs.getString("hotenkh", "Khách hàng");
-        String email = prefs.getString("email", "Chưa đăng nhập");
-        binding.tvTenNguoiDung.setText(hotenkh);
-        binding.tvEmailNguoiDung.setText(email);
+//        SharedPreferences prefs = getActivity().getSharedPreferences("nguoidung2", MODE_PRIVATE);
+//        String hotenkh = prefs.getString("hotenkh", "Khách hàng");
+//        String email = prefs.getString("email", "Chưa đăng nhập");
+
+        if (SERVER.user != null) {
+            binding.tvTenNguoiDung.setText(SERVER.user.hotenkh);
+            binding.tvEmailNguoiDung.setText(SERVER.user.email);
+        } else {
+            binding.tvTenNguoiDung.setText("Khách hàng");
+            binding.tvEmailNguoiDung.setText("Chưa đăng nhập");
+        }
+
+
+
+       // binding.tvTenNguoiDung.setText(hotenkh);
+       // binding.tvEmailNguoiDung.setText(email);
         imgAvatar = binding.imgAvatar;
-        luuAvatar = getActivity().getSharedPreferences("avatar_user", Context.MODE_PRIVATE);
+        luuAvatar = getActivity().getSharedPreferences("avatar_user", MODE_PRIVATE);
         taiAnhDaiDien();
+
+        GoogleSignInOptions gso = new GoogleSignInOptions.Builder(
+                GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestEmail()
+                .build();
+
+        googleSignInClient = GoogleSignIn.getClient(requireContext(), gso);
+
 
 
 
@@ -100,17 +129,40 @@ public class TaiKhoanFragment extends Fragment {
 //            }
 //        });
 
-        binding.tvDangXuat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+//        binding.tvDangXuat.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                SharedPreferences pref = getActivity()
+//                        .getSharedPreferences("LOGIN_STATE", getActivity().MODE_PRIVATE);
+//                pref.edit().clear().apply();
+//
+//                // (nếu dùng Firebase)
+//                // FirebaseAuth.getInstance().signOut();
+//
+//                SERVER.itemTotal = 0;
+//
+//                Toast.makeText(getContext(),
+//                        "Đăng xuất thành công!",
+//                        Toast.LENGTH_SHORT).show();
+//
+//                Intent intent = new Intent(getActivity(), DangNhapActivity.class);
+//                startActivity(intent);
+//                getActivity().finishAffinity();
+//            }
+//        });
 
-                // ❗ XÓA TRẠNG THÁI LOGIN
-                SharedPreferences pref = getActivity()
-                        .getSharedPreferences("LOGIN_STATE", getActivity().MODE_PRIVATE);
-                pref.edit().clear().apply();
+        binding.tvDangXuat.setOnClickListener(v -> {
 
-                // (nếu dùng Firebase)
-                // FirebaseAuth.getInstance().signOut();
+            // 1️⃣ Xóa login thường
+            SharedPreferences pref = requireActivity()
+                    .getSharedPreferences("LOGIN_STATE", MODE_PRIVATE);
+            pref.edit().clear().apply();
+
+            // 2️⃣ Đăng xuất Firebase
+            FirebaseAuth.getInstance().signOut();
+
+            // 3️⃣ Đăng xuất Google (CÁI QUAN TRỌNG NHẤT)
+            googleSignInClient.signOut().addOnCompleteListener(task -> {
 
                 SERVER.itemTotal = 0;
 
@@ -119,10 +171,11 @@ public class TaiKhoanFragment extends Fragment {
                         Toast.LENGTH_SHORT).show();
 
                 Intent intent = new Intent(getActivity(), DangNhapActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
-                getActivity().finishAffinity(); // ❗ DIỆT STACK
-            }
+            });
         });
+
 
         return view;
     }

@@ -200,17 +200,50 @@
                     android:orientation="horizontal"
                     android:layout_marginTop="8dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Dung lượng: "
-                        android:textSize="18sp"
-                        android:textColor="#000000"/>
+                        android:orientation="vertical"
+                        android:layout_marginTop="8dp">
 
-                    <Spinner
-                        android:id="@+id/spinnerDungLuong"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Dung lượng:"
+                            android:textSize="18sp"
+                            android:textColor="#000000"/>
+
+                        <RadioGroup
+                            android:id="@+id/radioGroupDungLuong"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <RadioButton
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/rb64"
+                                android:text="64GB"
+                                android:checked="true"/>
+
+                            <RadioButton
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/rb128"
+                                android:text="128GB (+2.000.000đ)"/>
+
+                            <RadioButton
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/rb256"
+                                android:text="256GB (+4.000.000đ)"/>
+
+                        </RadioGroup>
+                    </LinearLayout>
+
+
+
+
+
                 </LinearLayout>
 
 
@@ -379,6 +412,10 @@
             </ScrollView>
 
 
+
+
+
+
             <!-- Đánh giá sản phẩm -->
             <TextView
                 android:background="@drawable/maubg"
@@ -390,6 +427,9 @@
                 android:textStyle="bold"
                 android:textColor="@color/white"
                 android:layout_marginBottom="8dp"/>
+
+
+
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvbangdanhgia"
@@ -403,10 +443,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="#FFFFFF"
+                android:background="@drawable/nenitem1"
                 android:elevation="2dp"
                 android:padding="16dp"
-                android:layout_marginBottom="24dp">
+                android:layout_marginBottom="24dp"
+                >
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -459,6 +500,7 @@
                     android:layout_marginTop="8dp"/>
             </LinearLayout>
 
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -477,6 +519,7 @@
 
 
     </ScrollView>
+
 
     <!-- Nút dưới cùng -->
     <LinearLayout

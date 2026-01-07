@@ -78,18 +78,21 @@ public class ThongTinDatHangThanhCongActivity extends AppCompatActivity {
                 JSONArray arr = new JSONArray(gioHangListJSON);
                 for (int i = 0; i < arr.length(); i++) {
                     JSONObject gh = arr.getJSONObject(i);
-                    String dungLuong = gh.has("dungluong") ? gh.getString("dungluong") : "";
+                   // String dungLuong = gh.has("dungluong") ? gh.getString("dungluong") : "";
+                    String dungLuong = gh.optString("dungluong", "");
                     CHITIETGIOHANG ct = new CHITIETGIOHANG(
-                            0,
-                            gh.getInt("masp"),
-                            gh.getInt("soluong"),
-                            gh.getString("tensp"),
-                            gh.getInt("gia"),
-                            gh.getString("hinhanh"),
-
-                            ""
-
+                            0,                                  // magio
+                            gh.getInt("masp"),                  // masp
+                            "",                                 // email (hoặc SERVER.user.email nếu có)
+                            gh.getInt("soluong"),               // soluong
+                            gh.getString("tensp"),              // tensp
+                            gh.getString("hinhanh"),            // hinhanh
+                          //  gh.getString("dungluong"),
+                            dungLuong,
+                            gh.getInt("gia")                  // giagiohang
+                                                     // isSelected mặc định chưa chọn
                     );
+
                     gioHangList.add(ct);
                 }
             } catch (JSONException e) {
@@ -107,11 +110,37 @@ public class ThongTinDatHangThanhCongActivity extends AppCompatActivity {
     }
 
     private void luuThongBao() {
+
+
+
+
+//
+//        for (CHITIETGIOHANG item : gioHangList) {
+//            danhSachSP.append(item.tensp).append(", ");
+//        }
+//        StringBuilder danhSachSP = new StringBuilder();
+//        for (CHITIETGIOHANG item : gioHangList) {
+//            if (item.dungluong != null && !item.dungluong.isEmpty()) {
+//                danhSachSP.append(item.tensp).append(" (").append(item.dungluong).append(")").append(", ");
+//            } else {
+//                danhSachSP.append(item.tensp).append(", ");
+//            }
+//        }
+//
+//        if (danhSachSP.length() > 2) danhSachSP.setLength(danhSachSP.length() - 2);
+
+
         StringBuilder danhSachSP = new StringBuilder();
         for (CHITIETGIOHANG item : gioHangList) {
-            danhSachSP.append(item.tensp).append(", ");
+            if (item.dungluong != null && !item.dungluong.isEmpty()) {
+                danhSachSP.append(item.tensp).append(" (").append(item.dungluong).append(")").append(", ");
+            } else {
+                danhSachSP.append(item.tensp).append(", ");
+            }
         }
         if (danhSachSP.length() > 2) danhSachSP.setLength(danhSachSP.length() - 2);
+
+
 
         int tongTienCuoi = getIntent().getIntExtra("tongTienCuoi", 0);
 
@@ -119,7 +148,14 @@ public class ThongTinDatHangThanhCongActivity extends AppCompatActivity {
                 "\nTổng tiền: " + NumberFormat.getNumberInstance().format(tongTienCuoi) + " đ" +
                 "\nMã giảm giá: " + (phanTramGiam > 0 ? "Đã giảm " + phanTramGiam + "%" : "Không") +
                 //"\nPhí vận chuyển: " + NumberFormat.getNumberInstance().format(phiVC) + " đ";
+
                 "\nPhí vận chuyển: " + NumberFormat.getNumberInstance().format(phiVanChuyen) + " đ";
+
+
+
+
+
+
 
 
         String thoigian = new java.text.SimpleDateFormat("HH:mm dd/MM/yyyy")

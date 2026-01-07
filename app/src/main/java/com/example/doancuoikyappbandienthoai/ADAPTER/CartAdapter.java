@@ -59,10 +59,22 @@ public class CartAdapter extends RecyclerView.Adapter<ViewHolder> {
         CHITIETGIOHANG item = arrlistchitietgiohang.get(position);
 
         holder.binding.tvTenSanPhamGioHang.setText(item.tensp);
-        holder.binding.tvGiaSanPhamGioHang.setText(NumberFormat.getNumberInstance().format(item.gia) + " đ");
+        //holder.binding.tvGiaSanPhamGioHang.setText(NumberFormat.getNumberInstance().format(item.gia) + " đ");
+        holder.binding.tvGiaSanPhamGioHang.setText(
+                NumberFormat.getNumberInstance().format(item.gia) + " đ"
+        );
+
+
         holder.binding.tvSoLuong.setText(String.valueOf(item.soluong));
 
        // holder.binding.tvDungLuong.setText(item.dungluong);
+
+        if (item.dungluong != null && !item.dungluong.isEmpty()) {
+            holder.binding.tvDungLuong.setText(item.dungluong);
+        } else {
+            holder.binding.tvDungLuong.setVisibility(View.GONE);
+        }
+
 
         Picasso.get()
                 .load(SERVER.server_img + item.hinhanh)
@@ -90,7 +102,7 @@ public class CartAdapter extends RecyclerView.Adapter<ViewHolder> {
             public void onClick(View v) {
                 item.soluong++;
                 holder.binding.tvSoLuong.setText(String.valueOf(item.soluong));
-                capNhatSoLuong(item.masp, item.soluong);
+                capNhatSoLuong(item.masp, item.soluong,item.dungluong);
 
 
                 SERVER.itemTotal++; // tăng tổng số lượng giỏ hàng
@@ -108,7 +120,7 @@ public class CartAdapter extends RecyclerView.Adapter<ViewHolder> {
                 if (item.soluong > 1) {
                     item.soluong--;
                     holder.binding.tvSoLuong.setText(String.valueOf(item.soluong));
-                    capNhatSoLuong(item.masp, item.soluong);
+                    capNhatSoLuong(item.masp, item.soluong,item.dungluong);
 
                     SERVER.itemTotal--; // giảm tổng số lượng giỏ hàng
                     if (SERVER.itemTotal < 0) SERVER.itemTotal = 0;
@@ -153,7 +165,7 @@ public class CartAdapter extends RecyclerView.Adapter<ViewHolder> {
         return arrlistchitietgiohang.size();
     }
 
-    private void capNhatSoLuong(int masp, int soluong) {
+    private void capNhatSoLuong(int masp, int soluong,String dungluong) {
 
         Response.Listener<String> thanhcong = new Response.Listener<String>() {
             @Override
@@ -180,6 +192,7 @@ public class CartAdapter extends RecyclerView.Adapter<ViewHolder> {
                 params.put("masp", String.valueOf(masp));
                 params.put("email", SERVER.user.email);
                 params.put("soluong", String.valueOf(soluong));
+                params.put("dungluong", dungluong);
                 return params;
             }
         };
@@ -235,6 +248,7 @@ public class CartAdapter extends RecyclerView.Adapter<ViewHolder> {
                 Map<String, String> params = new HashMap<>();
                 params.put("masp", String.valueOf(masp));
                 params.put("email", SERVER.user.email);
+                params.put("dungluong", item.dungluong);
                 return params;
             }
         };

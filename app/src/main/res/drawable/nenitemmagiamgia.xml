@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="90"
+        android:startColor="@color/mauxanhlat5"
+        android:centerColor="@color/mauxanhduonglat1"
+        android:endColor="@color/mauxanhlat7"/>
+
+    <corners  android:bottomLeftRadius="10dp"
+        android:topRightRadius="10dp"
+        android:bottomRightRadius="10dp"
+        android:topLeftRadius="10dp"
+        />
+    <stroke android:width="3dp"
+        android:color="@color/mauthanhcong"
+        />
+
+</shape>

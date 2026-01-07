@@ -1,53 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:padding="12dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#FFFFFF"
+    android:background="@drawable/nenitem"
     android:layout_marginBottom="8dp"
     android:elevation="1dp"
+
 
     >
 
 
     <TextView
         android:id="@+id/tvEmailDG"
-        android:textStyle="bold"
-        android:textColor="#212121"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="27dp"
+        android:layout_toEndOf="@+id/imghinhdaidien"
         android:text="Email"
-        android:textSize="20dp"
-        />
+        android:textColor="@color/mauthanhcong"
+        android:textSize="17dp"
+        android:textStyle="bold" />
 
     <RatingBar
         android:id="@+id/ratingBarDG"
+        style="@style/Widget.AppCompat.RatingBar.Small"
         android:layout_width="wrap_content"
         android:layout_height="20dp"
+        android:layout_below="@+id/tvEmailDG"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="11dp"
+        android:layout_toEndOf="@+id/imghinhdaidien"
         android:isIndicator="true"
         android:numStars="5"
-        android:stepSize="1"
-        style="@style/Widget.AppCompat.RatingBar.Small"
-        />
-
+        android:stepSize="1" />
 
     <TextView
         android:id="@+id/tvBinhLuanDG"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="247dp"
+        android:layout_height="37dp"
+        android:layout_below="@+id/ratingBarDG"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="111dp"
+        android:layout_marginTop="9dp"
+        android:layout_marginEnd="41dp"
         android:text="Bình luận"
-        android:textSize="16dp"
-
         android:textColor="@color/black"
-        />
-
+        android:textSize="15dp" />
 
     <TextView
         android:id="@+id/tvNgayDG"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#757575"
-        android:textSize="14dp"
-        android:text="Ngày"/>
-</LinearLayout>
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="74dp"
+        android:layout_marginTop="58dp"
+        android:layout_toEndOf="@+id/ratingBarDG"
+        android:text="Ngày"
+        android:textColor="@color/red"
+        android:textSize="14dp" />
+
+    <ImageView
+        android:id="@+id/imghinhdaidien"
+        android:layout_width="68dp"
+        android:layout_height="74dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="19dp"
+        app:srcCompat="@drawable/avatar" />
+
+
+</RelativeLayout>

@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     android:padding="8dp"
     android:layout_margin="4dp"
-    android:background="@drawable/bg_nhan_ma">
+    android:background="@drawable/nenitemmagiamgia">
 
     <TextView
         android:id="@+id/txtMaGiamGia"
@@ -15,7 +15,7 @@
         android:layout_marginStart="73dp"
         android:layout_marginTop="7dp"
         android:text="SALE10"
-        android:textColor="#ffffff"
+        android:textColor="@color/red"
         android:textSize="25sp"
         android:textStyle="bold" />
 
@@ -25,6 +25,6 @@
         android:layout_height="wrap_content"
         android:text="Nhận"
         android:textColor="@color/white"
-        android:background="@drawable/button_bg"
+        android:background="@drawable/nennutgg"
         android:layout_alignParentEnd="true"/>
 </RelativeLayout>

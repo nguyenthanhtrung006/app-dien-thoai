@@ -8,6 +8,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -60,6 +61,9 @@ public class ChitietDienthoaiActivity extends AppCompatActivity implements View.
     int giaGoc;          // giá ban đầu
     int giaHienTai;      // giá sau khi chọn GB
 
+    RadioGroup radioGroupDungLuong;
+    String dungLuong = "64GB";
+
 
 
 
@@ -81,7 +85,6 @@ public class ChitietDienthoaiActivity extends AppCompatActivity implements View.
         setupDanhGiaRecycler();
         loadDanhGia();
         loadSanPhamtuongtu(dienthoai);
-        loadSpinnerDungLuong();
 
 
 
@@ -120,53 +123,37 @@ public class ChitietDienthoaiActivity extends AppCompatActivity implements View.
         });
 
 
+
+
+        radioGroupDungLuong =binding.radioGroupDungLuong;
+
+        giaGoc =dienthoai.gia;
+        giaHienTai =giaGoc;
+
+        radioGroupDungLuong.setOnCheckedChangeListener((group,checkedId)->
+
+        {
+
+            if (checkedId == R.id.rb64) {
+                dungLuong = "64GB";
+                giaHienTai = giaGoc;
+            } else if (checkedId == R.id.rb128) {
+                dungLuong = "128GB";
+                giaHienTai = giaGoc + 2000000;
+            } else if (checkedId == R.id.rb256) {
+                dungLuong = "256GB";
+                giaHienTai = giaGoc + 4000000;
+            }
+
+            binding.tvgiaban.setText(
+                    NumberFormat.getNumberInstance().format(giaHienTai) + " đ"
+            );
+        });
+
+
     }
 
-    private void loadSpinnerDungLuong() {
-        ArrayList<String> list = new ArrayList<>();
-        list.add("64GB");
-        list.add("128GB (+2.000.000đ)");
-        list.add("256GB (+4.000.000đ)");
 
-        binding.spinnerDungLuong.setAdapter(
-                new android.widget.ArrayAdapter<>(
-                        this,
-                        android.R.layout.simple_spinner_dropdown_item,
-                        list
-                )
-        );
-
-        giaGoc = dienthoai.gia;
-        giaHienTai = giaGoc;
-
-        binding.spinnerDungLuong.setOnItemSelectedListener(
-                new android.widget.AdapterView.OnItemSelectedListener() {
-                    @Override
-                    public void onItemSelected(
-                            android.widget.AdapterView<?> parent,
-                            View view,
-                            int position,
-                            long id) {
-
-                        if (position == 0) {
-                            giaHienTai = giaGoc;
-                        } else if (position == 1) {
-                            giaHienTai = giaGoc + 2000000;
-                        } else if (position == 2) {
-                            giaHienTai = giaGoc + 4000000;
-                        }
-
-                        binding.tvgiaban.setText(
-                                NumberFormat.getNumberInstance()
-                                        .format(giaHienTai) + " đ"
-                        );
-                    }
-
-                    @Override
-                    public void onNothingSelected(android.widget.AdapterView<?> parent) {}
-                }
-        );
-    }
 
 
 
@@ -496,8 +483,8 @@ public class ChitietDienthoaiActivity extends AppCompatActivity implements View.
 
 
                     intent.putExtra("gia", giaHienTai);
-                    intent.putExtra("dungluong",
-                            binding.spinnerDungLuong.getSelectedItem().toString());
+                    intent.putExtra("dungluong", dungLuong);
+
 
 
                     startActivity(intent);
@@ -569,11 +556,9 @@ public class ChitietDienthoaiActivity extends AppCompatActivity implements View.
                 params.put("masp", String.valueOf(masp));
                 params.put("soluong", String.valueOf(soluong));
                 params.put("email", SERVER.user.email); // Dùng email của user đã đăng nhập
-
-
-
                 params.put("gia", String.valueOf(giaHienTai));
-                params.put("dungluong", binding.spinnerDungLuong.getSelectedItem().toString());
+                params.put("dungluong", dungLuong);
+
 
                 return params;
             }

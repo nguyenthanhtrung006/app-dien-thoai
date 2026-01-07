@@ -92,9 +92,13 @@ public class CartFragment extends Fragment {
                         obj.put("masp", item.masp);
                         obj.put("soluong", item.soluong);
                         obj.put("tensp", item.tensp);
+                       // obj.put("gia", item.gia);
                         obj.put("gia", item.gia);
+                        obj.put("thanhtien", item.gia * item.soluong);
                         obj.put("hinhanh", item.hinhanh);
                         obj.put("email", item.email);
+                        //obj.put("dungluong", item.dungluong);
+                        obj.put("dungluong", item.dungluong != null ? item.dungluong : "");
                         arr.put(obj);
                     }
                 } catch (Exception e) {
@@ -155,16 +159,21 @@ public class CartFragment extends Fragment {
                     for (int i = 0; i < response.length(); i++) {
                         JSONObject giohang = response.getJSONObject(i);
                         CHITIETGIOHANG gh = new CHITIETGIOHANG(
-                                giohang.getInt("magio"),
-                                giohang.getInt("masp"),
-                                giohang.getInt("soluong"),
-                                giohang.getString("tensp"),
-                                giohang.getInt("gia"),
-                                giohang.getString("hinhanh"),
-                                SERVER.user.email
+                                giohang.getInt("magio"),       // 1. magio
+                                giohang.getInt("masp"),        // 2. masp
+                                SERVER.user.email,             // 3. email
+                                giohang.getInt("soluong"),     // 4. soluong
+                                giohang.getString("tensp"),    // 5. tensp
+                                giohang.getString("hinhanh"),  // 6. hinhanh
+                                giohang.getString("dungluong"),// 7. dungluong
+                                giohang.getInt("gia") // 8. giagiohang
+
                         );
+
                         arrlistchitietgiohang.add(gh);
+                       // tongTien += gh.gia * gh.soluong;
                         tongTien += gh.gia * gh.soluong;
+
                         tongSoLuong += gh.soluong; // cộng số lượng sản phẩm
                     }
                     // Cập nhật SERVER.itemTotal đúng với dữ liệu server
@@ -229,13 +238,26 @@ public class CartFragment extends Fragment {
 //        }
 //        ghbinding.tvtongtiensp.setText(NumberFormat.getNumberInstance().format(tongTien) + " đ");
 //    }
+
+//private void tinhTongTien() {
+//    int tongTien = 0;
+//    for (CHITIETGIOHANG item : arrlistchitietgiohang) {
+//        if (item.isSelected) { // chỉ tính các sản phẩm được chọn
+//            // tongTien += item.gia * item.soluong;
+//            giohang.getInt("giagiohang"), // ← sửa ở đây
+//        }
+//    }
+//    ghbinding.tvtongtiensp.setText(NumberFormat.getNumberInstance().format(tongTien) + " đ");
+//}
 private void tinhTongTien() {
     int tongTien = 0;
     for (CHITIETGIOHANG item : arrlistchitietgiohang) {
         if (item.isSelected) { // chỉ tính các sản phẩm được chọn
-            tongTien += item.gia * item.soluong;
+            tongTien += item.gia * item.soluong; // ← đúng
         }
     }
     ghbinding.tvtongtiensp.setText(NumberFormat.getNumberInstance().format(tongTien) + " đ");
 }
+
+
 }

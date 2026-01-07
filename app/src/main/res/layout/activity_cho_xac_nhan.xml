@@ -7,10 +7,17 @@
     android:background="@color/mauxanhduong6"
     >
 
-
+    <ImageView
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:src="@drawable/back"
+        android:id="@+id/nutback4"
+        />
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="@drawable/nenkhungchu"
+        >
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -21,12 +28,7 @@
             android:padding="8dp"
             android:textColor="@color/mauxanh5"
             />
-        <ImageView
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:src="@drawable/back"
-            android:id="@+id/nutback4"
-            />
+
     </RelativeLayout>
 
 

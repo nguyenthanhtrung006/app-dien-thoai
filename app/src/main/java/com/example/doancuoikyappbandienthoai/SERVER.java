@@ -3,7 +3,7 @@ package com.example.doancuoikyappbandienthoai;
 import com.example.doancuoikyappbandienthoai.MODEL.USER;
 
 public class SERVER {
-    public static String server_add = "http://192.168.37.58/webserdienthoai/";
+    public static String server_add = "http://192.168.37.112/webserdienthoai/";
     public  static String server_img = server_add + "hinhanh/";
     public  static String server_slide = server_add + "slide/";
 
@@ -18,6 +18,7 @@ public class SERVER {
 
     public static String url_getKhachhang = server_add + "getKhachhang.php";
     public static String url_guiKhachhang = server_add + "guiKhachhang.php";
+    public static String url_login_google = server_add + "login_google.php";
 
 
     public static String url_getCauhinh = server_add + "getCauhinh.php";
@@ -49,11 +50,11 @@ public class SERVER {
     public  static  int itemTotal = 0 ;
 
 
-    public static int spYeuThich = 0; // tổng số sản phẩm yêu thích
+    // public static int spYeuThich = 0; // tổng số sản phẩm yêu thích
 
     public static USER user = null ;
 
-    public static int soLuongDonHangCho = 0; // số lượng đơn chờ
+    // public static int soLuongDonHangCho = 0; // số lượng đơn chờ
 
 
 

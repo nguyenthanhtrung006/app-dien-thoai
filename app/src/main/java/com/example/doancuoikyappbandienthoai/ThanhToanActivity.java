@@ -60,25 +60,6 @@ public class ThanhToanActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_thanh_toan);
 
-
-//
-//        // Đọc mã giảm giá đã nhận từ SharedPreferences
-//        SharedPreferences sp = getSharedPreferences("GiamGiaSP", MODE_PRIVATE);
-//        String maDaNhan = sp.getString("maDaNhan", ""); // mặc định rỗng
-//        int giamPhanTram = sp.getInt("giamPhanTram", 0);
-//
-//        if (!maDaNhan.isEmpty()) {
-//            etMaGiamGia.setText(maDaNhan);  // Hiển thị mã giảm giá lên EditText
-//            phanTramGiam = giamPhanTram;    // Gán phần trăm giảm giá
-//            capNhatTien();                  // Cập nhật tiền ngay
-//        }
-
-
-
-
-
-
-
         recyclerView = findViewById(R.id.rvChiTietThanhToan);
         tvHotenKH = findViewById(R.id.tvHotenKH);
         tvDiaChiKH = findViewById(R.id.tvDiaChiKH);
@@ -316,14 +297,17 @@ public class ThanhToanActivity extends AppCompatActivity {
                 for (int i = 0; i < arr.length(); i++) {
                     JSONObject obj = arr.getJSONObject(i);
                     CHITIETGIOHANG item = new CHITIETGIOHANG(
-                            obj.optInt("magio", 0),
-                            obj.getInt("masp"),
-                            obj.getInt("soluong"),
-                            obj.getString("tensp"),
-                            obj.getInt("gia"),
-                            obj.getString("hinhanh"),
-                            obj.getString("email")
+                            obj.optInt("magio", 0),          // magio
+                            obj.getInt("masp"),              // masp
+                            obj.getString("email"),          // email
+                            obj.getInt("soluong"),           // soluong
+                            obj.getString("tensp"),          // tensp
+                            obj.getString("hinhanh"),        // hinhanh
+                            obj.getString("dungluong"),      // dungluong
+                            obj.getInt("gia")        // giagiohang
+
                     );
+
                     item.isSelected = true;
                     gioHangList.add(item);
                 }
@@ -333,14 +317,17 @@ public class ThanhToanActivity extends AppCompatActivity {
         } else if (isMuaNgay) {
             // Chỉ khi không có JSON, fallback sang lấy trực tiếp
             CHITIETGIOHANG item = new CHITIETGIOHANG(
-                    0,
-                    intent.getIntExtra("masp", 0),
-                    intent.getIntExtra("soluong", 1),
-                    intent.getStringExtra("tensp"),
-                    intent.getIntExtra("gia", 0),
-                    intent.getStringExtra("hinhanh"),
-                    SERVER.user.email
+                    0,                                      // magio
+                    intent.getIntExtra("masp", 0),          // masp
+                    SERVER.user.email,                      // email
+                    intent.getIntExtra("soluong", 1),       // soluong
+                    intent.getStringExtra("tensp"),         // tensp
+                    intent.getStringExtra("hinhanh"),       // hinhanh
+                    intent.getStringExtra("dungluong"),     // dungluong
+                    intent.getIntExtra("gia", 0)         // giagiohang
+                                                   // isSelected
             );
+
             item.isSelected = true;
             gioHangList.add(item);
         }
@@ -534,7 +521,9 @@ public class ThanhToanActivity extends AppCompatActivity {
     private int getTongTien(ArrayList<CHITIETGIOHANG> list) {
         int tong = 0;
         for (CHITIETGIOHANG item : list) {
+          //  tong += item.gia * item.soluong;
             tong += item.gia * item.soluong;
+
         }
         return tong;
     }
@@ -587,14 +576,17 @@ public class ThanhToanActivity extends AppCompatActivity {
                     for (int i = 0; i < response.length(); i++) {
                         JSONObject ldgh = response.getJSONObject(i);
                         CHITIETGIOHANG load = new CHITIETGIOHANG(
-                                ldgh.getInt("magio"),
-                                ldgh.getInt("masp"),
-                                ldgh.getInt("soluong"),
-                                ldgh.getString("tensp"),
-                                ldgh.getInt("gia"),
-                                ldgh.getString("hinhanh"),
-                                SERVER.user.email
+                                ldgh.getInt("magio"),           // magio
+                                ldgh.getInt("masp"),            // masp
+                                SERVER.user.email,              // email
+                                ldgh.getInt("soluong"),         // soluong
+                                ldgh.getString("tensp"),        // tensp
+                                ldgh.getString("hinhanh"),      // hinhanh
+                                ldgh.getString("dungluong"),    // dungluong
+                                ldgh.getInt("gia")    // ⭐ GIÁ THEO DUNG LƯỢNG
+
                         );
+
                         gioHangList.add(load);
                     }
                     adapter = new CartAdapter(ThanhToanActivity.this, gioHangList, null);
@@ -619,6 +611,11 @@ public class ThanhToanActivity extends AppCompatActivity {
 
         Volley.newRequestQueue(this).add(request);
     }
+
+
+
+
+
 
 
     private void themHoaDon(ArrayList<CHITIETGIOHANG> gioHangListThanhToan) {
@@ -662,9 +659,13 @@ public class ThanhToanActivity extends AppCompatActivity {
                             JSONObject themhd = new JSONObject();
                             themhd.put("masp", item.masp);
                             themhd.put("tensp", item.tensp);
+                           // themhd.put("gia", item.gia);
                             themhd.put("gia", item.gia);
+
                             themhd.put("soluong", item.soluong);
                             themhd.put("hinhanh", item.hinhanh);
+                            themhd.put("dungluong", item.dungluong);
+
                             arr.put(themhd);
                         }
                         intent.putExtra("gioHangListJSON", arr.toString());
@@ -768,8 +769,11 @@ public class ThanhToanActivity extends AppCompatActivity {
                         JSONObject objItem = new JSONObject();
                         objItem.put("masp", item.masp);
                         objItem.put("soluong", item.soluong);
+                       // objItem.put("dongia", item.gia);
+                       // objItem.put("thanhtien", item.gia * item.soluong);
                         objItem.put("dongia", item.gia);
                         objItem.put("thanhtien", item.gia * item.soluong);
+                        objItem.put("dungluong", item.dungluong);
                         arr.put(objItem);
                     }
                 } catch (Exception e) {
